@@ -1,0 +1,315 @@
+ERROR 2025-07-31 17:07:49,475 log 26452 25932 Internal Server Error: /aiwave/signin/
+Traceback (most recent call last):
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\code\projects\django\aiwave\aiwave\views\authentication.py", line 72, in signin
+    return render(request, 'pages/signin.html', {
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\template\base.py", line 1000, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\template\library.py", line 237, in render
+    output = self.func(*resolved_args, **resolved_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\allauth\socialaccount\templatetags\socialaccount.py", line 21, in provider_login_url
+    provider = adapter.get_provider(request, provider)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\allauth\socialaccount\adapter.py", line 214, in get_provider
+    app = self.get_app(request, provider=provider, client_id=client_id)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\allauth\socialaccount\adapter.py", line 304, in get_app
+    raise SocialApp.DoesNotExist()
+allauth.socialaccount.models.SocialApp.DoesNotExist
+ERROR 2025-07-31 17:07:49,481 basehttp 26452 25932 "GET /aiwave/signin/ HTTP/1.1" 500 137783
+ERROR 2025-08-01 10:11:05,323 log 18140 18720 Internal Server Error: /
+Traceback (most recent call last):
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\utils\module_loading.py", line 30, in import_string
+    return cached_import(module_path, class_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\utils\module_loading.py", line 16, in cached_import
+    return getattr(module, class_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'django.contrib.sessions.serializers' has no attribute 'PickleSerializer'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\utils\deprecation.py", line 133, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\contrib\sessions\middleware.py", line 20, in process_request
+    request.session = self.SessionStore(session_key)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\contrib\sessions\backends\db.py", line 16, in __init__
+    super().__init__(session_key)
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\contrib\sessions\backends\base.py", line 47, in __init__
+    self.serializer = import_string(settings.SESSION_SERIALIZER)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\utils\module_loading.py", line 32, in import_string
+    raise ImportError(
+ImportError: Module "django.contrib.sessions.serializers" does not define a "PickleSerializer" attribute/class
+ERROR 2025-08-01 10:11:05,327 basehttp 18140 18720 "GET / HTTP/1.1" 500 93724
+ERROR 2025-08-01 10:11:05,752 log 18140 16284 Internal Server Error: /favicon.ico
+Traceback (most recent call last):
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\utils\module_loading.py", line 30, in import_string
+    return cached_import(module_path, class_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\utils\module_loading.py", line 16, in cached_import
+    return getattr(module, class_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'django.contrib.sessions.serializers' has no attribute 'PickleSerializer'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\utils\deprecation.py", line 133, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\contrib\sessions\middleware.py", line 20, in process_request
+    request.session = self.SessionStore(session_key)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\contrib\sessions\backends\db.py", line 16, in __init__
+    super().__init__(session_key)
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\contrib\sessions\backends\base.py", line 47, in __init__
+    self.serializer = import_string(settings.SESSION_SERIALIZER)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\utils\module_loading.py", line 32, in import_string
+    raise ImportError(
+ImportError: Module "django.contrib.sessions.serializers" does not define a "PickleSerializer" attribute/class
+ERROR 2025-08-01 10:11:05,755 basehttp 18140 16284 "GET /favicon.ico HTTP/1.1" 500 94043
+ERROR 2025-08-01 10:15:53,375 exception 16084 468 Invalid HTTP_HOST header: '0185770193d0.ngrok-free.app'. You may need to add '0185770193d0.ngrok-free.app' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\utils\deprecation.py", line 133, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '0185770193d0.ngrok-free.app'. You may need to add '0185770193d0.ngrok-free.app' to ALLOWED_HOSTS.
+ERROR 2025-08-01 10:16:37,135 exception 16084 1460 Invalid HTTP_HOST header: '0185770193d0.ngrok-free.app'. You may need to add '0185770193d0.ngrok-free.app' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\utils\deprecation.py", line 133, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '0185770193d0.ngrok-free.app'. You may need to add '0185770193d0.ngrok-free.app' to ALLOWED_HOSTS.
+ERROR 2025-08-01 10:16:37,354 exception 16084 19932 Invalid HTTP_HOST header: '0185770193d0.ngrok-free.app'. You may need to add '0185770193d0.ngrok-free.app' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\utils\deprecation.py", line 133, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '0185770193d0.ngrok-free.app'. You may need to add '0185770193d0.ngrok-free.app' to ALLOWED_HOSTS.
+ERROR 2025-08-01 10:16:48,694 exception 16084 3792 Invalid HTTP_HOST header: '0185770193d0.ngrok-free.app'. You may need to add '0185770193d0.ngrok-free.app' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\utils\deprecation.py", line 133, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '0185770193d0.ngrok-free.app'. You may need to add '0185770193d0.ngrok-free.app' to ALLOWED_HOSTS.
+ERROR 2025-08-01 10:16:48,831 exception 16084 2412 Invalid HTTP_HOST header: '0185770193d0.ngrok-free.app'. You may need to add '0185770193d0.ngrok-free.app' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\utils\deprecation.py", line 133, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '0185770193d0.ngrok-free.app'. You may need to add '0185770193d0.ngrok-free.app' to ALLOWED_HOSTS.
+ERROR 2025-08-01 11:36:55,028 exception 23804 9784 Invalid HTTP_HOST header: '0416ff5078fa.ngrok-free.app'. You may need to add '0416ff5078fa.ngrok-free.app' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\utils\deprecation.py", line 133, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '0416ff5078fa.ngrok-free.app'. You may need to add '0416ff5078fa.ngrok-free.app' to ALLOWED_HOSTS.
+ERROR 2025-08-01 11:36:55,491 exception 23804 16904 Invalid HTTP_HOST header: '0416ff5078fa.ngrok-free.app'. You may need to add '0416ff5078fa.ngrok-free.app' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\utils\deprecation.py", line 133, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '0416ff5078fa.ngrok-free.app'. You may need to add '0416ff5078fa.ngrok-free.app' to ALLOWED_HOSTS.
+ERROR 2025-08-01 11:40:38,635 exception 17936 22608 Invalid HTTP_HOST header: '0416ff5078fa.ngrok-free.app'. You may need to add '0416ff5078fa.ngrok-free.app' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\utils\deprecation.py", line 133, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '0416ff5078fa.ngrok-free.app'. You may need to add '0416ff5078fa.ngrok-free.app' to ALLOWED_HOSTS.
+ERROR 2025-08-01 11:40:39,725 exception 17936 6636 Invalid HTTP_HOST header: '0416ff5078fa.ngrok-free.app'. You may need to add '0416ff5078fa.ngrok-free.app' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\utils\deprecation.py", line 133, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '0416ff5078fa.ngrok-free.app'. You may need to add '0416ff5078fa.ngrok-free.app' to ALLOWED_HOSTS.
+ERROR 2025-08-01 11:40:40,277 exception 17936 16176 Invalid HTTP_HOST header: '0416ff5078fa.ngrok-free.app'. You may need to add '0416ff5078fa.ngrok-free.app' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\utils\deprecation.py", line 133, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '0416ff5078fa.ngrok-free.app'. You may need to add '0416ff5078fa.ngrok-free.app' to ALLOWED_HOSTS.
+ERROR 2025-08-01 11:41:55,889 log 13524 584 Internal Server Error: /aiwave/admin/team/116/toggle-featured/
+ERROR 2025-08-01 11:41:55,889 basehttp 13524 584 "POST /aiwave/admin/team/116/toggle-featured/ HTTP/1.1" 500 80
+ERROR 2025-08-01 11:42:01,323 log 13524 584 Internal Server Error: /aiwave/admin/team/108/toggle-featured/
+ERROR 2025-08-01 11:42:01,324 basehttp 13524 584 "POST /aiwave/admin/team/108/toggle-featured/ HTTP/1.1" 500 80
+ERROR 2025-08-01 11:45:16,830 log 13524 8140 Internal Server Error: /aiwave/admin/team/112/toggle-featured/
+ERROR 2025-08-01 11:45:16,831 basehttp 13524 8140 "POST /aiwave/admin/team/112/toggle-featured/ HTTP/1.1" 500 80
+ERROR 2025-08-01 11:53:12,107 log 24164 21056 Internal Server Error: /aiwave/admin/team/119/toggle-featured/
+ERROR 2025-08-01 11:53:12,108 basehttp 24164 21056 "POST /aiwave/admin/team/119/toggle-featured/ HTTP/1.1" 500 80
+ERROR 2025-08-01 12:02:44,279 log 24164 3304 Internal Server Error: /aiwave/admin/team/113/toggle-featured/
+ERROR 2025-08-01 12:02:44,280 basehttp 24164 3304 "POST /aiwave/admin/team/113/toggle-featured/ HTTP/1.1" 500 80
+ERROR 2025-08-01 12:19:42,264 log 24164 18576 Internal Server Error: /aiwave/admin/team/119/toggle-featured/
+ERROR 2025-08-01 12:19:42,265 basehttp 24164 18576 "POST /aiwave/admin/team/119/toggle-featured/ HTTP/1.1" 500 80
+ERROR 2025-08-01 12:27:16,165 log 24164 11972 Internal Server Error: /aiwave/admin/team/108/toggle-featured/
+ERROR 2025-08-01 12:27:16,166 basehttp 24164 11972 "POST /aiwave/admin/team/108/toggle-featured/ HTTP/1.1" 500 80
+ERROR 2025-08-01 12:27:22,667 log 24164 11972 Internal Server Error: /aiwave/admin/team/119/toggle-featured/
+ERROR 2025-08-01 12:27:22,668 basehttp 24164 11972 "POST /aiwave/admin/team/119/toggle-featured/ HTTP/1.1" 500 80
+ERROR 2025-08-01 12:27:35,769 log 24164 11972 Internal Server Error: /aiwave/admin/team/119/toggle-featured/
+ERROR 2025-08-01 12:27:35,771 basehttp 24164 11972 "POST /aiwave/admin/team/119/toggle-featured/ HTTP/1.1" 500 80
+ERROR 2025-08-01 12:27:50,946 log 24164 11972 Internal Server Error: /aiwave/admin/team/119/toggle-featured/
+ERROR 2025-08-01 12:27:50,947 basehttp 24164 11972 "POST /aiwave/admin/team/119/toggle-featured/ HTTP/1.1" 500 80
+ERROR 2025-08-01 12:28:13,057 log 24164 25904 Internal Server Error: /aiwave/admin/team/113/toggle-featured/
+ERROR 2025-08-01 12:28:13,058 basehttp 24164 25904 "POST /aiwave/admin/team/113/toggle-featured/ HTTP/1.1" 500 80
+ERROR 2025-08-01 12:41:56,926 log 24164 4628 Internal Server Error: /aiwave/admin/team/119/toggle-featured/
+ERROR 2025-08-01 12:41:56,928 basehttp 24164 4628 "POST /aiwave/admin/team/119/toggle-featured/ HTTP/1.1" 500 80
+ERROR 2025-08-01 14:02:45,938 log 21964 20368 Internal Server Error: /aiwave/admin/team/119/toggle-featured/
+ERROR 2025-08-01 14:02:45,939 basehttp 21964 20368 "POST /aiwave/admin/team/119/toggle-featured/ HTTP/1.1" 500 80
+ERROR 2025-08-12 09:00:39,187 log 8624 15052 Internal Server Error: /aiwave/blog/
+Traceback (most recent call last):
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\code\projects\django\aiwave backend\aiwave\views\pages.py", line 114, in blog
+    return render(request, 'pages/blog.html', {
+                                              ^
+TypeError: 'NoneType' object is not a mapping
+ERROR 2025-08-12 09:00:39,201 basehttp 8624 15052 "GET /aiwave/blog/ HTTP/1.1" 500 74309
+ERROR 2025-08-30 13:52:18,788 log 21228 41120 Internal Server Error: /aiwave/blog/
+Traceback (most recent call last):
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\code\projects\django\aiwave backend\aiwave\views\pages.py", line 114, in blog
+    return render(request, 'pages/blog.html', {
+                                              ^
+TypeError: 'NoneType' object is not a mapping
+ERROR 2025-08-30 13:52:18,793 basehttp 21228 41120 "GET /aiwave/blog/ HTTP/1.1" 500 73942
+ERROR 2025-08-30 14:08:00,520 log 21228 34748 Internal Server Error: /aiwave/blog/
+Traceback (most recent call last):
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yunit moradiya\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\code\projects\django\aiwave backend\aiwave\views\pages.py", line 114, in blog
+    return render(request, 'pages/blog.html', {
+                                              ^
+TypeError: 'NoneType' object is not a mapping
+ERROR 2025-08-30 14:08:00,522 basehttp 21228 34748 "GET /aiwave/blog/ HTTP/1.1" 500 73942
